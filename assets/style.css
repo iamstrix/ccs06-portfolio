@@ -1,0 +1,661 @@
+/* ============================================================
+   style.css  –  Barebones white/cream portfolio theme
+   Bootstrap is loaded separately only for button classes.
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+    --bg: #faf9f6;
+    /* warm off-white / cream */
+    --surface: #ffffff;
+    --border: #e4e0d8;
+    --text: #2c2c2c;
+    --text-muted: #7a7672;
+    --accent: #4a4a4a;
+    --nav-height: 60px;
+    --radius: 6px;
+    --shadow: 0 1px 4px rgba(0, 0, 0, .08);
+    --font: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: .5rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: .75rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+/* ── Navigation ────────────────────────────────────────────── */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-height);
+}
+
+.nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: .01em;
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.nav-link {
+    font-size: .875rem;
+    color: var(--text-muted);
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+/* ── Layout Wrapper ────────────────────────────────────────── */
+.page-wrap {
+    flex: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    width: 100%;
+}
+
+/* ── Cards / Surfaces ──────────────────────────────────────── */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+}
+
+/* ── Divider ───────────────────────────────────────────────── */
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.5rem 0;
+}
+
+/* ── Introduction page ─────────────────────────────────────── */
+.intro-hero {
+    padding: 4rem 0 2rem;
+    max-width: 620px;
+}
+
+.intro-hero h1 {
+    margin-bottom: .4rem;
+}
+
+.intro-hero .subheading {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.intro-hero p {
+    max-width: 560px;
+}
+
+/* ── About page ────────────────────────────────────────────── */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table td {
+    padding: .45rem .25rem;
+    vertical-align: top;
+    font-size: .9rem;
+}
+
+.detail-table td:first-child {
+    font-weight: 600;
+    width: 110px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .25rem;
+}
+
+.skill-tag {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: .2rem .75rem;
+    font-size: .8rem;
+    color: var(--text);
+}
+
+/* ── Contact form ──────────────────────────────────────────── */
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: .35rem;
+    color: var(--text-muted);
+}
+
+.form-control {
+    width: 100%;
+    padding: .55rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: .9rem;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #aaa;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .06);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.captcha-question {
+    font-weight: 600;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .5rem .85rem;
+    white-space: nowrap;
+    font-size: .95rem;
+}
+
+/* ── Alerts ────────────────────────────────────────────────── */
+.alert {
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    font-size: .9rem;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.alert-danger {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* ── Admin table ───────────────────────────────────────────── */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .875rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: .65rem .85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.data-table th {
+    background: var(--bg);
+    font-weight: 600;
+    font-size: .8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table td.msg-cell {
+    max-width: 260px;
+    word-break: break-word;
+}
+
+.action-btns {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+/* ── Modal ─────────────────────────────────────────────────── */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 2rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+    position: relative;
+}
+
+.modal-title {
+    margin-bottom: 1.25rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.1rem;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.modal-close:hover {
+    color: var(--text);
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
+.site-footer {
+    text-align: center;
+    padding: 1.25rem;
+    font-size: .8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+/* -- Gacha Overlay ------------------------------------------ */
+.gacha-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #0b1a30;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font);
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.gacha-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gacha-bg-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vmax;
+    height: 200vmax;
+    margin-left: -100vmax;
+    margin-top: -100vmax;
+    animation: swirl-clouds 120s linear infinite;
+    background: url('gacha_bg.png') center/cover no-repeat;
+    z-index: 0;
+}
+
+@keyframes swirl-clouds {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.gacha-sun-rays {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vmax;
+    height: 200vmax;
+    margin-left: -100vmax;
+    margin-top: -100vmax;
+    background: repeating-conic-gradient(from 0deg,
+            rgba(255, 255, 255, 0.15) 0deg 8deg,
+            transparent 8deg 16deg);
+    animation: swirl-rays 60s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes swirl-rays {
+    to {
+        transform: rotate(-360deg);
+    }
+
+    /* swirl counter-clockwise too per requirement */
+}
+
+.gacha-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 30%, rgba(10, 20, 40, 0.6) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Gacha Content */
+.gacha-ui {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #fff;
+    padding: 1.5rem 3rem;
+}
+
+/* Top Bar */
+.gacha-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.gacha-top-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gacha-top-left .star {
+    color: #facc15;
+    font-size: 1.5rem;
+}
+
+.gacha-top-right {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.gacha-currency {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.gacha-currency .primogem {
+    color: #fed7aa;
+}
+
+.gacha-close {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.gacha-close:hover {
+    background: #fff;
+}
+
+/* Middle Banner area */
+.gacha-middle {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gacha-banner {
+    background: linear-gradient(135deg, rgba(88, 86, 214, 0.8) 0%, rgba(138, 43, 226, 0.5) 100%);
+    width: 100%;
+    max-width: 900px;
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+}
+
+.gacha-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('gacha_bg.png') center/cover no-repeat;
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+}
+
+.gacha-banner h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.gacha-subbanner {
+    background: rgba(0, 0, 0, 0.5);
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border-left: 4px solid #a78bfa;
+    margin-bottom: 2rem;
+}
+
+.gacha-banner .character {
+    position: absolute;
+    right: 2rem;
+    bottom: -1rem;
+    text-align: right;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gacha-banner .character h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 0;
+    background: linear-gradient(to bottom, #fff, #c4b5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gacha-banner .character p {
+    color: #fde047;
+    /* yellow star color */
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    margin-top: -10px;
+}
+
+/* Bottom Area */
+.gacha-bottom {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.wish-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.wish-btn:hover {
+    transform: scale(1.05);
+    background: #fff;
+}
+
+.wish-btn:active {
+    transform: scale(0.95);
+}
+
+.wish-btn-gold {
+    background: linear-gradient(to bottom, #fef08a, #ca8a04);
+    color: #422006;
+    border-color: #fef08a;
+}
+
+.wish-btn-gold:hover {
+    background: linear-gradient(to bottom, #fef9c3, #eab308);
+}
+
+.wish-cost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 0.2rem;
+}
